@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary and Grammar Week 32 Review</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-gray: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --correct-bg: #dcfce7;
+            --correct-border: #86efac;
+            --correct-text: #166534;
+            --incorrect-bg: #fef2f2;
+            --incorrect-border: #fca5a5;
+            --incorrect-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Disclaimer Banner */
+        .warning-banner {
+            background-color: #fef3c7;
+            border-left: 6px solid #f59e0b;
+            color: #92400e;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        /* Header Info */
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .field-group input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .field-group input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Score Banner */
+        #score-banner {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #score-banner h2 {
+            font-size: 1.5rem;
+            color: #1e40af;
+        }
+
+        /* Section Styling */
+        .section-box {
+            margin-bottom: 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Word Bank */
+        .word-bank {
+            background-color: #f1f5f9;
+            border: 1px dashed #94a3b8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .word-bank-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Question Item */
+        .question-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-header {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .status-badge.correct {
+            display: inline-block;
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid var(--correct-border);
+        }
+
+        .status-badge.incorrect {
+            display: inline-block;
+            background-color: var(--incorrect-bg);
+            color: var(--incorrect-text);
+            border: 1px solid var(--incorrect-border);
+        }
+
+        /* Inputs & Options */
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #f1f5f9;
+        }
+
+        input[type="text"], select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 380px;
+            outline: none;
+            margin-top: 5px;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Feedback Explanation Box */
+        .explanation-box {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background-color: var(--incorrect-bg);
+            border: 1px solid var(--incorrect-border);
+            border-radius: 6px;
+            color: var(--incorrect-text);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .explanation-box p {
+            margin-bottom: 4px;
+        }
+
+        .explanation-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Disclaimer Banner -->
+    <div class="warning-banner">
+        ⚠️ SAMPLE QUESTION REVIEW ONLY — THIS IS NOT AN OFFICIAL TEST
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <h1>VOCABULARY AND GRAMMAR WEEK 32</h1>
+        <div class="header-fields">
+            <div class="field-group">
+                <label for="student-name">Student Name</label>
+                <input type="text" id="student-name" placeholder="Enter full name">
+            </div>
+            <div class="field-group">
+                <label for="teacher-name">Buddy Teacher</label>
+                <input type="text" id="teacher-name" placeholder="Enter teacher's name">
+            </div>
+            <div class="field-group">
+                <label for="practice-date">Date</label>
+                <input type="text" id="practice-date" readonly>
+            </div>
+        </div>
+    </header>
+
+    <!-- Results Banner -->
+    <div id="score-banner">
+        <h2 id="score-text">Practice Score: 0 / 75 - 0%</h2>
+    </div>
+
+    <!-- Practice Form -->
+    <form id="quiz-form">
+        <div id="quiz-container"></div>
+        <button type="button" class="submit-btn" onclick="gradeQuiz()">Submit Practice Review</button>
+    </form>
+</div>
+
+<script>
+// Raw Questions Data Source (75 Total Items across 4 Parts)
+const rawQuestions = [
+    // PART A: Multiple Choice (Q1–Q30)
+    {
+        id: 1, part: 'A', type: 'mc',
+        question: "Situation: Environmentalists are studying thousands of different plant, animal, and insect species living together in the Amazon basin. What term describes this immense variety of life?",
+        options: ["Biodiversity", "Contamination", "Erosion", "Bandwidth"],
+        answer: "Biodiversity",
+        explanation: "Biodiversity refers to the variety of plant and animal life in a particular environment."
+    },
+    {
+        id: 2, part: 'A', type: 'mc',
+        question: "Situation: Chemical waste from an illegal factory leaked into the town's water reservoir, making the water unsafe to drink. What occurred?",
+        options: ["Contamination", "Preservation", "Encryption", "Innovation"],
+        answer: "Contamination",
+        explanation: "Contamination is the process of making something dirty, polluted, or unsafe."
+    },
+    {
+        id: 3, part: 'A', type: 'mc',
+        question: "Situation: A team of rangers patrols a protected forest daily to stop illegal logging and safeguard natural resources. What are they practicing?",
+        options: ["Conservation", "Deforestation", "Urbanization", "Scarcity"],
+        answer: "Conservation",
+        explanation: "Conservation is the protection and careful management of natural resources."
+    },
+    {
+        id: 4, part: 'A', type: 'mc',
+        question: "Situation: Hundreds of acres of trees are chopped down every day to create agricultural land, leading to major habitat loss. What is this process called?",
+        options: ["Deforestation", "Preservation", "Automation", "Sustainability"],
+        answer: "Deforestation",
+        explanation: "Deforestation is the cutting down of forests on a large scale."
+    },
+    {
+        id: 5, part: 'A', type: 'mc',
+        question: "Situation: Marine biologists are working to protect coral reefs because fish, algae, and organisms rely on each other in this delicate community. What is a coral reef?",
+        options: ["Ecosystem", "Landfill", "Database", "Interface"],
+        answer: "Ecosystem",
+        explanation: "An ecosystem is a community of living organisms interacting with their physical environment."
+    },
+    {
+        id: 6, part: 'A', type: 'mc',
+        question: "Situation: Industrial chimneys release tons of greenhouse gases into the atmosphere every day. What are these gas releases called?",
+        options: ["Emissions", "Glitches", "Natural resources", "Algorithms"],
+        answer: "Emissions",
+        explanation: "An emission is the release of gases or substances into the air."
+    },
+    {
+        id: 7, part: 'A', type: 'mc',
+        question: "Situation: Heavy tropical rain washed away topsoil on a steep hillside, leaving bare rock exposed. What natural process caused this?",
+        options: ["Erosion", "Overpopulation", "Urbanization", "Encryption"],
+        answer: "Erosion",
+        explanation: "Erosion is the gradual destruction or wearing away of land by natural forces like water or wind."
+    },
+    {
+        id: 8, part: 'A', type: 'mc',
+        question: "Situation: The dodo bird was hunted completely until no single individual remained on Earth. What status did this species suffer?",
+        options: ["Extinction", "Biodiversity", "Sustainability", "Innovation"],
+        answer: "Extinction",
+        explanation: "Extinction is the complete disappearance or dying out of a species."
+    },
+    {
+        id: 9, part: 'A', type: 'mc',
+        question: "Situation: Bamboo forests provide pandas with food, shelter, and suitable breeding conditions. What is the bamboo forest to the panda?",
+        options: ["Habitat", "Landfill", "Network", "Spam"],
+        answer: "Habitat",
+        explanation: "A habitat is the natural home or environment of an animal or plant."
+    },
+    {
+        id: 10, part: 'A', type: 'mc',
+        question: "Situation: The municipal garbage trucks dump household trash into a massive underground pit outside the city. What is this site called?",
+        options: ["Landfill", "Conservation area", "Cloud computing", "Firewall"],
+        answer: "Landfill",
+        explanation: "A landfill is a dedicated place where waste is buried underground."
+    },
+    {
+        id: 11, part: 'A', type: 'mc',
+        question: "Situation: A solar power facility collects energy from sunlight, which never runs out and naturally replenishes daily. Sunlight is what type of resource?",
+        options: ["Renewable", "Toxic", "Wasteful", "Viral"],
+        answer: "Renewable",
+        explanation: "Renewable energy sources can be replaced naturally and used repeatedly without running out."
+    },
+    {
+        id: 12, part: 'A', type: 'mc',
+        question: "Situation: Severe drought conditions caused a severe lack of freshwater across the entire district. What term describes this shortage?",
+        options: ["Scarcity", "Contamination", "Bandwidth", "Automation"],
+        answer: "Scarcity",
+        explanation: "Scarcity means a shortage or limited supply of something essential."
+    },
+    {
+        id: 13, part: 'A', type: 'mc',
+        question: "Situation: A green clothing factory harvests organic cotton and powers its machines with wind turbines to maintain balance without damaging nature. What principle do they practice?",
+        options: ["Sustainability", "Overpopulation", "Cybersecurity", "Erosion"],
+        answer: "Sustainability",
+        explanation: "Sustainability is the practice of maintaining resources without damaging the environment or depleting future supplies."
+    },
+    {
+        id: 14, part: 'A', type: 'mc',
+        question: "Situation: Poisonous waste from an abandoned battery plant leaked into a nearby stream, killing aquatic life. How is this substance classified?",
+        options: ["Toxic", "Biodegradable", "Virtual", "Wireless"],
+        answer: "Toxic",
+        explanation: "Toxic describes poisonous or dangerous materials that harm living organisms."
+    },
+    {
+        id: 15, part: 'A', type: 'mc',
+        question: "Situation: Thousands of families moved from countryside villages into the capital city, causing rapid suburban development. What is this growth called?",
+        options: ["Urbanization", "Conservation", "Deforestation", "Extinction"],
+        answer: "Urbanization",
+        explanation: "Urbanization is the growth and expansion of cities and urban communities."
+    },
+    {
+        id: 16, part: 'A', type: 'mc',
+        question: "Situation: Leaving all electrical appliances and lights running continuously in an empty apartment is considered what kind of habit?",
+        options: ["Wasteful", "Renewable", "Biodegradable", "Virtual"],
+        answer: "Wasteful",
+        explanation: "Wasteful means using more resources or energy than necessary."
+    },
+    {
+        id: 17, part: 'A', type: 'mc',
+        question: "Situation: Meteorologists study forty years of weather data to observe long-term trends in temperature and rainfall. What are they analyzing?",
+        options: ["Climate", "Ecosystem", "Habitat", "Landfill"],
+        answer: "Climate",
+        explanation: "Climate refers to the typical, long-term weather conditions of a region over extended periods."
+    },
+    {
+        id: 18, part: 'A', type: 'mc',
+        question: "Situation: An architectural project aims to restore and protect ancient stone monuments from weathering and vandalism. What is this effort?",
+        options: ["Preservation", "Pollution", "Urbanization", "Scarcity"],
+        answer: "Preservation",
+        explanation: "Preservation is the act of protecting something from harm, damage, or destruction."
+    },
+    {
+        id: 19, part: 'A', type: 'mc',
+        question: "Situation: Smog fills the air over industrial cities, causing widespread respiratory issues among residents. What is smog?",
+        options: ["Pollution", "Biodiversity", "Interface", "Algorithm"],
+        answer: "Pollution",
+        explanation: "Pollution is the presence of harmful or poisonous substances in the natural environment."
+    },
+    {
+        id: 20, part: 'A', type: 'mc',
+        question: "Situation: A school community collects used cardboard and plastic bottles to send to a facility where they are reprocessed into new paper and containers. What action are they taking?",
+        options: ["Recycle", "Upgrade", "Contaminate", "Erode"],
+        answer: "Recycle",
+        explanation: "To recycle means to process used materials so they can be reused."
+    },
+    {
+        id: 21, part: 'A', type: 'mc',
+        question: "Situation: A dedicated activist travels internationally to advocate for whale protection laws. What is this person called?",
+        options: ["Conservationist", "Hacker", "Algorithm", "Software"],
+        answer: "Conservationist",
+        explanation: "A conservationist is a person who works actively to protect the environment and wildlife."
+    },
+    {
+        id: 22, part: 'A', type: 'mc',
+        question: "Situation: Food vendors switch to eco-friendly boxes made from cornstarch that break down safely in soil within weeks. What adjective describes these boxes?",
+        options: ["Biodegradable", "Toxic", "Wasteful", "Virtual"],
+        answer: "Biodegradable",
+        explanation: "Biodegradable materials can break down naturally without harming the surrounding environment."
+    },
+    {
+        id: 23, part: 'A', type: 'mc',
+        question: "Situation: A small island city experiences extreme housing shortages and strain on clean water supplies because too many people live there. What issue exists?",
+        options: ["Overpopulation", "Deforestation", "Cybersecurity", "Encryption"],
+        answer: "Overpopulation",
+        explanation: "Overpopulation occurs when too many people inhabit a region, exceeding its resource capacity."
+    },
+    {
+        id: 24, part: 'A', type: 'mc',
+        question: "Situation: Coal, petroleum, timber, and water are raw materials provided by nature that humans utilize for energy and manufacturing. What are they?",
+        options: ["Natural resources", "Landfills", "Databases", "Emissions"],
+        answer: "Natural resources",
+        explanation: "Natural resources are materials or substances found in nature that humans can utilize."
+    },
+    {
+        id: 25, part: 'A', type: 'mc',
+        question: "Situation: The government established a national park where hunting, tree-felling, and commercial building are strictly illegal. What is this zone?",
+        options: ["Conservation area", "Digital footprint", "Network", "Cloud computing"],
+        answer: "Conservation area",
+        explanation: "A conservation area is a protected location reserved to preserve nature and wildlife."
+    },
+    {
+        id: 26, part: 'A', type: 'mc',
+        question: "Situation: Social media networks use step-by-step computational rules to analyze user preferences and display tailored posts. What are these rules?",
+        options: ["Algorithm", "Firewall", "Habitat", "Erosion"],
+        answer: "Algorithm",
+        explanation: "An algorithm is a set of rules or instructions followed by computers to solve problems or process data."
+    },
+    {
+        id: 27, part: 'A', type: 'mc',
+        question: "Situation: Medical software uses advanced computer systems capable of analyzing patient scans and diagnosing diseases like a human doctor. What technology is this?",
+        options: ["Artificial intelligence", "Landfill", "Conservation area", "Spam"],
+        answer: "Artificial intelligence",
+        explanation: "Artificial intelligence refers to computer systems designed to perform complex tasks that usually require human intelligence."
+    },
+    {
+        id: 28, part: 'A', type: 'mc',
+        question: "Situation: High-definition 4K video streaming stutters because the home internet connection cannot handle high volumes of data per second. What does the connection lack?",
+        options: ["Bandwidth", "Overpopulation", "Extinction", "Wastefulness"],
+        answer: "Bandwidth",
+        explanation: "Bandwidth measures the maximum amount of data transmitted over an internet network connection."
+    },
+    {
+        id: 29, part: 'A', type: 'mc',
+        question: "Situation: A banking enterprise hires digital defense experts to defend its customer servers against online cyberattacks. What field is this?",
+        options: ["Cybersecurity", "Urbanization", "Deforestation", "Biodiversity"],
+        answer: "Cybersecurity",
+        explanation: "Cybersecurity is the practice of protecting digital systems, networks, and data from malicious attacks."
+    },
+    {
+        id: 30, part: 'A', type: 'mc',
+        question: "Situation: A hospital stores thousands of confidential medical records in an organized, searchable online structure. What is this storage system?",
+        options: ["Database", "Ecosystem", "Glitch", "Notification"],
+        answer: "Database",
+        explanation: "A database is an organized collection of digital data or information stored electronically."
+    },
+
+    // PART B: Fill in the Blank (Q31–Q45)
+    {
+        id: 31, part: 'B', type: 'text',
+        question: "Situation: To protect online transactions, the website converts raw credit card numbers into scrambled code. This process is called ________.",
+        answer: "encryption",
+        explanation: "Encryption converts plain text into coded language to prevent unauthorized data access."
+    },
+    {
+        id: 32, part: 'B', type: 'text',
+        question: "Situation: The invention of smartphones revolutionized how people communicate globally. A new inventive product or method is an ________.",
+        answer: "innovation",
+        explanation: "An innovation is a new method, idea, or groundbreaking product."
+    },
+    {
+        id: 33, part: 'B', type: 'text',
+        question: "Situation: The mobile app features a clean touchscreen layout where buttons and icons allow smooth user interaction. This layout is an ________.",
+        answer: "interface",
+        explanation: "An interface is the point or layout through which a human user interacts with a system."
+    },
+    {
+        id: 34, part: 'B', type: 'text',
+        question: "Situation: A employee downloaded an untrusted file, unknowingly installing computer software designed to damage the company network. This is called ________.",
+        answer: "malware",
+        explanation: "Malware is harmful software engineered to disrupt, damage, or gain illegal access to computers."
+    },
+    {
+        id: 35, part: 'B', type: 'text',
+        question: "Situation: All desktop computers in the school library are connected together to share a single high-speed printer. These devices form a ________.",
+        answer: "network",
+        explanation: "A network is a collection of connected computers or devices that share resources and data."
+    },
+    {
+        id: 36, part: 'B', type: 'text',
+        question: "Situation: A user adjusts their account settings so that strangers cannot view personal details or photos. They are protecting their ________.",
+        answer: "privacy",
+        explanation: "Privacy is the right to keep personal information confidential and protected from public view."
+    },
+    {
+        id: 37, part: 'B', type: 'text',
+        question: "Situation: Photo editing applications and operating systems installed on a computer are examples of digital ________.",
+        answer: "software",
+        explanation: "Software consists of programs and operational applications used by computer systems."
+    },
+    {
+        id: 38, part: 'B', type: 'text',
+        question: "Situation: Every morning, your email inbox receives unwanted promotional messages from unknown advertisers. These junk emails are called ________.",
+        answer: "spam",
+        explanation: "Spam refers to unsolicited, unwanted digital messages sent in bulk."
+    },
+    {
+        id: 39, part: 'B', type: 'text',
+        question: "Situation: Rather than downloading movie files completely onto a hard drive, viewers watch continuous video directly online. This technology is ________.",
+        answer: "streaming",
+        explanation: "Streaming is the continuous, real-time transmission of video or audio media over the internet."
+    },
+    {
+        id: 40, part: 'B', type: 'text',
+        question: "Situation: An accountant replaces an outdated office laptop with a faster, newer model. To improve hardware or software is to ________.",
+        answer: "upgrade",
+        explanation: "To upgrade means to replace or improve a device or software with a newer version."
+    },
+    {
+        id: 41, part: 'B', type: 'text',
+        question: "Situation: Due to travel restrictions, team members met online via video call rather than meeting physically. They held a ________ meeting.",
+        answer: "virtual",
+        explanation: "Virtual describes things that exist or occur online or in digital simulations rather than physical locations."
+    },
+    {
+        id: 42, part: 'B', type: 'text',
+        question: "Situation: Car manufacturing plants use robotic arms to assemble engine parts automatically without manual human labor. This is called ________.",
+        answer: "automation",
+        explanation: "Automation is the implementation of technology and machinery to execute tasks automatically."
+    },
+    {
+        id: 43, part: 'B', type: 'text',
+        question: "Situation: Remote server networks allow employees to store files online and access them anywhere on Earth. This service is ________.",
+        answer: "cloud computing",
+        explanation: "Cloud computing uses remote internet servers to store, manage, and process data."
+    },
+    {
+        id: 44, part: 'B', type: 'text',
+        question: "Situation: Every search query, post, and site visit leaves a permanent trail of online activity. This record is a ________.",
+        answer: "digital footprint",
+        explanation: "A digital footprint is the recorded trace of a person's activities and interactions on the internet."
+    },
+    {
+        id: 45, part: 'B', type: 'text',
+        question: "Situation: A corporate network barrier monitors incoming traffic and blocks unauthorized cyber intruders. This system is a ________.",
+        answer: "firewall",
+        explanation: "A firewall is a network security system that blocks unauthorized access while permitting outward communication."
+    },
+
+    // PART C: Match the Definition (Q46–Q60)
+    {
+        id: 46, part: 'C', type: 'match',
+        definition: "A small, temporary technical problem, error, or malfunction in a computer system",
+        answer: "Glitch",
+        explanation: "A glitch is a minor, sudden, or temporary technical error in hardware or software."
+    },
+    {
+        id: 47, part: 'C', type: 'match',
+        definition: "A cybercriminal or person who gains unauthorized access to computer networks to steal or alter data",
+        answer: "Hacker",
+        explanation: "A hacker is a individual who breaches digital security barriers to gain unauthorized computer access."
+    },
+    {
+        id: 48, part: 'C', type: 'match',
+        definition: "An automated message, sound, or visual popup sent by an application to alert a user",
+        answer: "Notification",
+        explanation: "A notification is an automated alert or warning message produced by an application or device."
+    },
+    {
+        id: 49, part: 'C', type: 'match',
+        definition: "Circulating rapidly and widely across the internet through social sharing",
+        answer: "Viral",
+        explanation: "Viral describes images, videos, or news items that spread extremely fast online."
+    },
+    {
+        id: 50, part: 'C', type: 'match',
+        definition: "Transmitting signals using radio waves rather than physical cables or wires",
+        answer: "Wireless",
+        explanation: "Wireless technology communicates and connects without physical cables."
+    },
+    {
+        id: 51, part: 'C', type: 'match',
+        definition: "A sentence structure in which the subject performs the action directly (e.g., 'The chef cooked the meal')",
+        answer: "Active Voice",
+        explanation: "Active voice occurs when the sentence subject explicitly carries out the action."
+    },
+    {
+        id: 52, part: 'C', type: 'match',
+        definition: "A sentence structure in which the subject receives the action (e.g., 'The meal was cooked by the chef')",
+        answer: "Passive Voice",
+        explanation: "Passive voice occurs when the subject receives the verb's action rather than performing it."
+    },
+    {
+        id: 53, part: 'C', type: 'match',
+        definition: "In passive voice sentences, the noun phrase introduced by 'by' that performed the action",
+        answer: "Agent",
+        explanation: "The agent in a passive sentence represents the doer of the action, usually preceded by 'by'."
+    },
+    {
+        id: 54, part: 'C', type: 'match',
+        definition: "The verb form used alongside auxiliary 'be' in passive voice constructions (e.g., written, stolen, built)",
+        answer: "Past Participle",
+        explanation: "All passive sentences require a form of 'be' combined with the main verb's past participle."
+    },
+    {
+        id: 55, part: 'C', type: 'match',
+        definition: "The noun or noun phrase in an active sentence that receives the action and becomes the new passive subject",
+        answer: "Direct Object",
+        explanation: "When transforming active to passive sentences, the active direct object shifts to become the passive subject."
+    },
+    {
+        id: 56, part: 'C', type: 'match',
+        definition: "Passive structure formula used when describing general daily facts or habitual actions (is / are + past participle)",
+        answer: "Simple Present Passive",
+        explanation: "Simple present passive uses 'is/are + past participle' (e.g., 'Letters are written')."
+    },
+    {
+        id: 57, part: 'C', type: 'match',
+        definition: "Passive structure formula used when describing single completed past actions (was / were + past participle)",
+        answer: "Simple Past Passive",
+        explanation: "Simple past passive uses 'was/were + past participle' (e.g., 'The car was repaired')."
+    },
+    {
+        id: 58, part: 'C', type: 'match',
+        definition: "Passive structure formula used for ongoing actions occurring right now (is / are + being + past participle)",
+        answer: "Present Continuous Passive",
+        explanation: "Present continuous passive uses 'is/are + being + past participle' (e.g., 'The wall is being painted')."
+    },
+    {
+        id: 59, part: 'C', type: 'match',
+        definition: "Passive structure formula used for past actions in progress at a specific time (was / were + being + past participle)",
+        answer: "Past Continuous Passive",
+        explanation: "Past continuous passive uses 'was/were + being + past participle' (e.g., 'Dishes were being washed')."
+    },
+    {
+        id: 60, part: 'C', type: 'match',
+        definition: "Passive structure formula used for actions completed prior to the present moment (has / have + been + past participle)",
+        answer: "Present Perfect Passive",
+        explanation: "Present perfect passive uses 'has/have + been + past participle' (e.g., 'The project has been completed')."
+    },
+
+    // PART D: Sentence Completion (Q61–Q75)
+    {
+        id: 61, part: 'D', type: 'text',
+        question: "Situation: Active: 'The chef cooked the meal.' -> Passive Transformation: 'The meal ________ cooked by the chef.'",
+        answer: "was",
+        explanation: "Simple past passive requires 'was' for a singular subject ('the meal')."
+    },
+    {
+        id: 62, part: 'D', type: 'text',
+        question: "Situation: Active: 'Maria wrote the report.' -> Passive Transformation: 'The report was ________ by Maria.'",
+        answer: "written",
+        explanation: "The past participle of the irregular verb 'write' is 'written'."
+    },
+    {
+        id: 63, part: 'D', type: 'text',
+        question: "Situation: Active: 'The students cleaned the classroom.' -> Passive Transformation: 'The classroom was cleaned ________ the students.'",
+        answer: "by",
+        explanation: "In passive voice, the doer or agent is introduced using the preposition 'by'."
+    },
+    {
+        id: 64, part: 'D', type: 'text',
+        question: "Situation: Someone stole my wallet on the subway, but the thief is unknown. Passive Transformation: 'My wallet ________ stolen.'",
+        answer: "was",
+        explanation: "Simple past passive for a singular unknown action uses 'was stolen'."
+    },
+    {
+        id: 65, part: 'D', type: 'text',
+        question: "Situation: People speak English across the globe. Passive Transformation: 'English ________ spoken worldwide.'",
+        answer: "is",
+        explanation: "Simple present passive uses 'is' for an uncountable subject like 'English'."
+    },
+    {
+        id: 66, part: 'D', type: 'text',
+        question: "Situation: Engineers constructed a new bridge last year. Passive Transformation: 'A new bridge was ________ last year.'",
+        answer: "built",
+        explanation: "The past participle form of 'build' is 'built'."
+    },
+    {
+        id: 67, part: 'D', type: 'text',
+        question: "Situation: Scientists conducted the experiment with care. Passive Transformation: 'The experiment was ________ carefully.'",
+        answer: "conducted",
+        explanation: "The regular verb 'conduct' becomes 'conducted' in passive voice."
+    },
+    {
+        id: 68, part: 'D', type: 'text',
+        question: "Situation: The boy kicked the ball towards the goal. Passive Transformation: 'The ball was ________ by the boy.'",
+        answer: "kicked",
+        explanation: "The past participle of 'kick' is 'kicked'."
+    },
+    {
+        id: 69, part: 'D', type: 'text',
+        question: "Situation: Active: 'She writes letters.' -> Passive Transformation: 'Letters ________ written by her.'",
+        answer: "are",
+        explanation: "Simple present passive uses 'are' for plural subject 'Letters'."
+    },
+    {
+        id: 70, part: 'D', type: 'text',
+        question: "Situation: Active: 'He repaired the car.' -> Passive Transformation: 'The car was ________ by him.'",
+        answer: "repaired",
+        explanation: "The past participle form of 'repair' is 'repaired'."
+    },
+    {
+        id: 71, part: 'D', type: 'text',
+        question: "Situation: Active: 'They are painting the wall.' -> Passive Transformation: 'The wall is ________ painted by them.'",
+        answer: "being",
+        explanation: "Present continuous passive requires 'is + being + past participle'."
+    },
+    {
+        id: 72, part: 'D', type: 'text',
+        question: "Situation: Active: 'She was washing the dishes.' -> Passive Transformation: 'The dishes ________ being washed by her.'",
+        answer: "were",
+        explanation: "Past continuous passive uses 'were' for plural subject 'dishes'."
+    },
+    {
+        id: 73, part: 'D', type: 'text',
+        question: "Situation: Active: 'They have completed the project.' -> Passive Transformation: 'The project has ________ completed by them.'",
+        answer: "been",
+        explanation: "Present perfect passive requires 'has + been + past participle'."
+    },
+    {
+        id: 74, part: 'D', type: 'text',
+        question: "Situation: Active: 'He will deliver the package.' -> Passive Transformation: 'The package will ________ delivered by him.'",
+        answer: "be",
+        explanation: "Future simple passive uses 'will + be + past participle'."
+    },
+    {
+        id: 75, part: 'D', type: 'text',
+        question: "Situation: Active: 'Future simple active uses will + verb.' -> Passive Transformation: 'The package will be ________ by him.'",
+        answer: "delivered",
+        explanation: "The past participle of 'deliver' is 'delivered'."
+    }
+];
+
+// Fisher-Yates Randomization Function
+function shuffleArray(array) {
+    let arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// Master state variable
+let quizState = [];
+
+// Auto-fill Current Date
+document.getElementById('practice-date').value = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+});
+
+// Render Practice Application Dynamically
+function initQuiz() {
+    const quizContainer = document.getElementById('quiz-container');
+    quizContainer.innerHTML = '';
+
+    // Grouping & Shuffling Questions by Section
+    const partA = shuffleArray(rawQuestions.filter(q => q.part === 'A'));
+    const partB = shuffleArray(rawQuestions.filter(q => q.part === 'B'));
+    const partC = shuffleArray(rawQuestions.filter(q => q.part === 'C'));
+    const partD = shuffleArray(rawQuestions.filter(q => q.part === 'D'));
+
+    quizState = [...partA, ...partB, ...partC, ...partD];
+
+    // Section Configurations
+    const sections = [
+        {
+            title: "Part A: Multiple Choice Questions (Q1–Q30)",
+            questions: partA,
+            renderHeader: null
+        },
+        {
+            title: "Part B: Fill in the Blank (Q31–Q45)",
+            questions: partB,
+            renderHeader: () => {
+                const words = shuffleArray(partB.map(q => q.answer));
+                return `<div class="word-bank"><span class="word-bank-title">Word Bank</span>${words.join(' • ')}</div>`;
+            }
+        },
+        {
+            title: "Part C: Match the Definition (Q46–Q60)",
+            questions: partC,
+            renderHeader: null
+        },
+        {
+            title: "Part D: Sentence Completion (Q61–Q75)",
+            questions: partD,
+            renderHeader: () => {
+                const words = shuffleArray(partD.map(q => q.answer));
+                return `<div class="word-bank"><span class="word-bank-title">Word Bank</span>${words.join(' • ')}</div>`;
+            }
+        }
+    ];
+
+    // Render HTML Sections
+    sections.forEach(sec => {
+        const secBox = document.createElement('div');
+        secBox.className = 'section-box';
+        
+        let html = `<div class="section-title">${sec.title}</div>`;
+        if (sec.renderHeader) html += sec.renderHeader();
+
+        // Shuffled Pool for Dropdowns in Part C
+        let partCOptions = [];
+        if (sec.title.includes("Part C")) {
+            partCOptions = shuffleArray(partC.map(q => q.answer));
+        }
+
+        sec.questions.forEach((q) => {
+            const displayNum = quizState.findIndex(item => item.id === q.id) + 1;
+            
+            html += `<div class="question-item" id="q-box-${q.id}">
+                <div class="question-header">
+                    <span>${displayNum}. ${q.type === 'match' ? q.definition : q.question}</span>
+                    <span class="status-badge" id="badge-${q.id}"></span>
+                </div>`;
+
+            if (q.type === 'mc') {
+                const shuffledOpts = shuffleArray(q.options);
+                html += `<div class="options-group">`;
+                shuffledOpts.forEach(opt => {
+                    html += `<label class="option-label">
+                        <input type="radio" name="q-${q.id}" value="${opt}">
+                        <span>${opt}</span>
+                    </label>`;
+                });
+                html += `</div>`;
+            } else if (q.type === 'text') {
+                html += `<input type="text" name="q-${q.id}" placeholder="Type your answer here..." autocomplete="off">`;
+            } else if (q.type === 'match') {
+                html += `<select name="q-${q.id}">
+                    <option value="">-- Select Matching Term --</option>`;
+                partCOptions.forEach(opt => {
+                    html += `<option value="${opt}">${opt}</option>`;
+                });
+                html += `</select>`;
+            }
+
+            // Hidden Feedback Box
+            html += `<div class="explanation-box" id="exp-${q.id}"></div></div>`;
+        });
+
+        secBox.innerHTML = html;
+        quizContainer.appendChild(secBox);
+    });
+}
+
+// Case-Insensitive Grading & Feedback Function
+function gradeQuiz() {
+    let score = 0;
+    const total = quizState.length;
+
+    quizState.forEach(q => {
+        const badge = document.getElementById(`badge-${q.id}`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        let userAns = "";
+
+        if (q.type === 'mc') {
+            const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+            userAns = selected ? selected.value.trim() : "";
+        } else if (q.type === 'text') {
+            const input = document.querySelector(`input[name="q-${q.id}"]`);
+            userAns = input ? input.value.trim() : "";
+        } else if (q.type === 'match') {
+            const select = document.querySelector(`select[name="q-${q.id}"]`);
+            userAns = select ? select.value.trim() : "";
+        }
+
+        // Case-Insensitive & Whitespace-Trimmed Comparison
+        const isCorrect = userAns.toLowerCase() === q.answer.toLowerCase();
+
+        if (isCorrect) {
+            score++;
+            badge.className = "status-badge correct";
+            badge.innerText = "✓ Correct";
+            expBox.style.display = "none";
+            expBox.innerHTML = "";
+        } else {
+            badge.className = "status-badge incorrect";
+            badge.innerText = "X Incorrect";
+
+            const displaySubmitted = userAns === "" ? "<em>No answer provided</em>" : `<strong>${userAns}</strong>`;
+            expBox.innerHTML = `
+                <p><strong>Your Answer:</strong> ${displaySubmitted}</p>
+                <p><strong>Correct Answer:</strong> <strong>${q.answer}</strong></p>
+                <p><strong>Explanation:</strong> ${q.explanation}</p>
+            `;
+            expBox.style.display = "block";
+        }
+    });
+
+    // Score Summary & Banner Display
+    const percentage = Math.round((score / total) * 100);
+    const scoreBanner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    
+    scoreText.innerText = `Practice Score: ${score} / ${total} - ${percentage}%`;
+    scoreBanner.style.display = "block";
+
+    scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Initialize on page load
+window.onload = initQuiz;
+</script>
+
+</body>
+</html>
